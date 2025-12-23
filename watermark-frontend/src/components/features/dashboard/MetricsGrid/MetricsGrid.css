@@ -1,0 +1,133 @@
+.metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.25rem;
+}
+
+.metric-card {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.metric-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    border-radius: 16px 16px 0 0;
+}
+
+.metric-card.green::before {
+    background: linear-gradient(90deg, #22c55e, #10b981);
+}
+
+.metric-card.blue::before {
+    background: linear-gradient(90deg, #3b82f6, #06b6d4);
+}
+
+.metric-card.orange::before {
+    background: linear-gradient(90deg, #f97316, #eab308);
+}
+
+.metric-card.purple::before {
+    background: linear-gradient(90deg, #8b5cf6, #a855f7);
+}
+
+.metric-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+    border-color: rgba(255, 255, 255, 0.15);
+}
+
+.metric-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.metric-card.green .metric-icon {
+    background: rgba(34, 197, 94, 0.15);
+    color: #22c55e;
+}
+
+.metric-card.blue .metric-icon {
+    background: rgba(59, 130, 246, 0.15);
+    color: #3b82f6;
+}
+
+.metric-card.orange .metric-icon {
+    background: rgba(249, 115, 22, 0.15);
+    color: #f97316;
+}
+
+.metric-card.purple .metric-icon {
+    background: rgba(139, 92, 246, 0.15);
+    color: #8b5cf6;
+}
+
+.metric-content {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.metric-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+}
+
+.metric-value {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1.2;
+}
+
+.metric-card.green .metric-value {
+    color: #22c55e;
+}
+
+.metric-card.blue .metric-value {
+    color: #3b82f6;
+}
+
+.metric-card.orange .metric-value {
+    color: #f97316;
+}
+
+.metric-card.purple .metric-value {
+    color: #8b5cf6;
+}
+
+.metric-description {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+.metric-status {
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    align-self: flex-start;
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--text-muted);
+}
